@@ -1,0 +1,58 @@
+
+# GENERAL & SYSTEM FILES
+
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+HELP.md
+
+
+# MAVEN & BUILD TARGETS
+
+target/
+*.jar
+*.war
+*.ear
+.mvn/
+mvnw
+mvnw.cmd
+
+
+# ECLIPSE / STS 
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+
+
+# INTELLIJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+
+# NETBEANS
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+
+# VS CODE
+
+.vscode/
+
+
+# APPLICATION DATA & LOGS 
+
+*.log
+*.db
+.h2.db
+reseñasdb.mv.db
+reseñasdb.trace.db

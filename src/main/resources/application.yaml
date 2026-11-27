@@ -1,5 +1,24 @@
 spring:
   application:
-    name: ms-reseñas
+    name: ms-resenas
   profiles:
     active: dev
+
+server:
+  port: 8089
+
+jwt:
+  secret: ${JWT_SECRET:}
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICE_URL_DEFAULTZONE:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+
+springdoc:
+  api-docs:
+    path: /api/v1/resenas/v3/api-docs
+  swagger-ui:
+    path: /api/v1/resenas/doc/swagger-ui.html

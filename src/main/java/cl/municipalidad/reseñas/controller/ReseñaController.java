@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/reseñas")
+@RequestMapping({"/api/v1/resenas", "/api/v1/reseñas"})
 @RequiredArgsConstructor
 @Tag(name = "Módulo de Reseñas Ciudadanas", description = "Endpoints para la gestión y consulta de feedback de los espacios municipales")
 public class ReseñaController {

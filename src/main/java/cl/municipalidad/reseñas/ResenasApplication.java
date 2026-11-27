@@ -1,4 +1,4 @@
-package cl.municipalidad.resenas;
+package cl.municipalidad.reseñas;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

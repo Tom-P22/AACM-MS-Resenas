@@ -7,12 +7,14 @@
     </appender>
 
     <appender name="JSON" class="ch.qos.logback.core.rolling.RollingFileAppender">
-        <file>logs/ms-usuarios.json</file>
+        <file>logs/ms-resenas.json</file>
         <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
-            <fileNamePattern>logs/ms-usuarios-%d{yyyy-MM-dd}.json</fileNamePattern>
+            <fileNamePattern>logs/ms-resenas-%d{yyyy-MM-dd}.json</fileNamePattern>
             <maxHistory>30</maxHistory>
         </rollingPolicy>
-        <encoder class="net.logstash.logback.encoder.LogstashEncoder" />
+        <encoder class="org.springframework.boot.logging.logback.StructuredLogEncoder">
+            <format>logstash</format>
+        </encoder>
     </appender>
 
     <root level="INFO">

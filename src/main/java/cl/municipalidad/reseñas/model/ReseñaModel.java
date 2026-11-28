@@ -30,6 +30,7 @@ public class ReseñaModel {
     private Long idServicio; 
 
     @Column(nullable = false)
+    @com.fasterxml.jackson.annotation.JsonIgnore
     private String usuarioEmail; 
 
     @Column(nullable = false)

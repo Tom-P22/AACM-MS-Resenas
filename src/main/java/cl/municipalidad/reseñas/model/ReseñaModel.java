@@ -27,7 +27,13 @@ public class ReseñaModel {
     private Long id;
 
     @Column(nullable = false)
-    private Long idServicio; 
+    private Long idServicio;
+
+    @Column(unique = true)
+    private Long idReserva;
+
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    private Long idUsuario;
 
     @Column(nullable = false)
     @com.fasterxml.jackson.annotation.JsonIgnore

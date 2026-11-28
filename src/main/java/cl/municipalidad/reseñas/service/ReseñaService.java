@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
+import org.springframework.http.HttpStatus;
 
 @Service
 @RequiredArgsConstructor
@@ -28,6 +29,31 @@ public class ReseñaService {
         modelo.setUsuarioEmail(usuarioEmail);
 
         return reseñaRepository.save(modelo);
+    }
+
+    @Transactional
+    public ReseñaModel registrarReserva(Long reservaId, Long usuarioId, Long canchaId, String correo, Integer estrellas, String comentario) {
+        if (reseñaRepository.findByIdReserva(reservaId).isPresent()) {
+            throw new org.springframework.web.server.ResponseStatusException(HttpStatus.CONFLICT, "La reserva ya tiene una reseña.");
+        }
+        var item = new ReseñaModel();
+        item.setIdReserva(reservaId);
+        item.setIdUsuario(usuarioId);
+        item.setIdServicio(canchaId);
+        item.setUsuarioEmail(correo);
+        item.setCalificacion(estrellas);
+        item.setComentario(comentario.trim());
+        return reseñaRepository.saveAndFlush(item);
+    }
+
+    @Transactional(readOnly = true)
+    public List<ReseñaRepository.Puntaje> puntajes() {
+        return reseñaRepository.puntajes();
+    }
+
+    @Transactional(readOnly = true)
+    public List<Long> reservasEvaluadas(Long usuarioId) {
+        return reseñaRepository.reservasEvaluadas(usuarioId);
     }
 
     @Transactional(readOnly = true)

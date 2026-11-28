@@ -49,6 +49,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 UsernamePasswordAuthenticationToken auth = new UsernamePasswordAuthenticationToken(
                         email, null, Collections.emptyList()
                 );
+                if (claims.get("userId") instanceof Number id) auth.setDetails(id.longValue());
                 SecurityContextHolder.getContext().setAuthentication(auth);
             }
         } catch (Exception e) {
